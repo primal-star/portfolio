@@ -1,26 +1,356 @@
 @import "tailwindcss";
 
+/* ─── Design tokens ─────────────────────────────────────────────────────── */
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #000000;
+  --foreground: #ffffff;
+
+  /*
+   * Ring sizing — one source of truth.
+   * All other ring measurements are derived from --ring-size.
+   * clamp(min, preferred, max):
+   *   • Desktop 1440×900  → vmin=900 → 85vmin=765px
+   *   • Tablet  768×1024  → vmin=768 → 85vmin=653px
+   *   • Mobile  375×667   → vmin=375 → 85vmin=319px → floored to 420px
+   */
+  --ring-size:         clamp(420px, 85vmin, 960px);
+
+  /* Proportional sub-values derived from --ring-size */
+  --ring-border:       calc(var(--ring-size) * 0.117);   /* tube thickness  */
+  --ring-perspective:  calc(var(--ring-size) * 1.146);   /* depth feel      */
+  --ring-glow-offset:  calc(var(--ring-size) * -0.019);  /* bleeds outward  */
+  --ring-glow-border:  calc(var(--ring-size) * 0.135);
+  --ring-inner-inset:  calc(var(--ring-size) * 0.089);
+  --ring-inner-border: calc(var(--ring-size) * 0.027);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --font-display: var(--font-sora);
+  --font-body:    var(--font-ubuntu);
 }
 
 body {
   background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  color:      var(--foreground);
+  font-family: var(--font-ubuntu), sans-serif;
+  overflow-x: hidden;
+}
+
+/* ─── Ring positioning wrapper (responsive placement) ───────────────────── */
+
+.ring-positioner {
+  position:       absolute;
+  top:            50%;
+  left:           62%;
+  transform:      translate(-50%, -48%);
+  width:          var(--ring-size);
+  height:         var(--ring-size);
+  z-index:        5;
+  pointer-events: none;
+}
+
+@media (max-width: 1024px) {
+  .ring-positioner {
+    left: 68%;
+  }
+}
+
+@media (max-width: 768px) {
+  .ring-positioner {
+    left:      50%;
+    top:       62%;
+    transform: translate(-50%, -50%);
+    opacity:   0.65;   /* soften when stacked over text on mobile */
+  }
+}
+
+/* ─── Ring float animation ───────────────────────────────────────────────── */
+
+@keyframes ring-float {
+  0%, 100% { transform: translateY(0px);   }
+  50%       { transform: translateY(-20px); }
+}
+
+.ring-float-wrap {
+  position:  absolute;
+  inset:     0;
+  animation: ring-float 11s ease-in-out infinite;
+}
+
+/* ─── Main metallic ring ─────────────────────────────────────────────────── */
+
+.ring {
+  position:      absolute;
+  inset:         0;
+  border-radius: 50%;
+  border:        var(--ring-border) solid transparent;
+  background:
+    linear-gradient(#000000, #000000) padding-box,
+    linear-gradient(
+      125deg,
+      #f2f2f2  0%,
+      #c8c8c8  5%,
+      #888888 13%,
+      #353535 23%,
+      #0e0e0e 35%,
+      #040404 50%,
+      #0e0e0e 58%,
+      #262626 66%,
+      #585858 75%,
+      #aaaaaa 85%,
+      #e2e2e2 94%,
+      #f8f8f8 100%
+    ) border-box;
+  transform: perspective(var(--ring-perspective)) rotateX(74deg) rotateZ(-28deg);
+  box-shadow:
+    0 0  55px rgba(255, 255, 255, 0.10),
+    0 0 130px rgba(255, 255, 255, 0.05),
+    0 0 300px rgba(255, 255, 255, 0.02);
+}
+
+/* ─── Soft outer glow (halo) ─────────────────────────────────────────────── */
+
+.ring-glow {
+  position:      absolute;
+  inset:         var(--ring-glow-offset);
+  border-radius: 50%;
+  border:        var(--ring-glow-border) solid transparent;
+  background:
+    linear-gradient(transparent, transparent) padding-box,
+    linear-gradient(
+      125deg,
+      rgba(255, 255, 255, 0.45)  0%,
+      rgba(220, 220, 220, 0.18) 12%,
+      transparent               38%,
+      transparent               62%,
+      rgba(200, 200, 200, 0.12) 88%,
+      rgba(255, 255, 255, 0.35) 100%
+    ) border-box;
+  transform: perspective(var(--ring-perspective)) rotateX(74deg) rotateZ(-28deg);
+  filter:    blur(18px);
+}
+
+/* ─── Inner rim highlight ────────────────────────────────────────────────── */
+
+.ring-inner-rim {
+  position:      absolute;
+  inset:         var(--ring-inner-inset);
+  border-radius: 50%;
+  border:        var(--ring-inner-border) solid transparent;
+  background:
+    linear-gradient(transparent, transparent) padding-box,
+    linear-gradient(
+      125deg,
+      rgba(255, 255, 255, 0.65)  0%,
+      rgba(240, 240, 240, 0.28) 15%,
+      transparent               40%,
+      transparent               60%,
+      rgba(200, 200, 200, 0.18) 85%,
+      rgba(255, 255, 255, 0.55) 100%
+    ) border-box;
+  transform: perspective(var(--ring-perspective)) rotateX(74deg) rotateZ(-28deg);
+  filter:    blur(4px);
+}
+
+/* ─── Hero text entrance ─────────────────────────────────────────────────── */
+
+@keyframes fade-up {
+  from {
+    opacity:   0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity:   1;
+    transform: translateY(0);
+  }
+}
+
+.hero-text {
+  opacity:   0;
+  animation: fade-up 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.hero-text-d1 { animation-delay: 0.10s; }
+.hero-text-d2 { animation-delay: 0.25s; }
+.hero-text-d3 { animation-delay: 0.40s; }
+.hero-text-d4 { animation-delay: 0.55s; }
+
+/* ─── Navigation overlay ────────────────────────────────────────────────── */
+
+.nav-overlay {
+  position:            fixed;
+  inset:               0;
+  z-index:             100;
+  background:          rgba(0, 0, 0, 0.88);
+  backdrop-filter:     blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  display:             flex;
+  align-items:         center;
+  justify-content:     center;
+  opacity:             0;
+  visibility:          hidden;
+  transition:          opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.nav-overlay.open {
+  opacity:    1;
+  visibility: visible;
+}
+
+/* ─── Close button ───────────────────────────────────────────────────────── */
+
+.nav-close {
+  position:        absolute;
+  top:             26px;
+  right:           clamp(20px, 5vw, 80px);
+  width:           44px;
+  height:          44px;
+  border-radius:   50%;
+  border:          1px solid rgba(255, 255, 255, 0.20);
+  background:      transparent;
+  color:           rgba(255, 255, 255, 0.55);
+  cursor:          pointer;
+  display:         flex;
+  align-items:     center;
+  justify-content: center;
+  transition:      border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
+}
+
+.nav-close:hover {
+  border-color: rgba(255, 255, 255, 0.45);
+  background:   rgba(255, 255, 255, 0.05);
+  color:        #fff;
+}
+
+/* ─── Card grid ──────────────────────────────────────────────────────────── */
+
+.nav-grid {
+  display:               grid;
+  grid-template-columns: repeat(3, minmax(180px, 260px));
+  gap:                   20px;
+  padding:               clamp(24px, 6vw, 60px);
+}
+
+@media (max-width: 1024px) {
+  .nav-grid {
+    grid-template-columns: repeat(2, minmax(160px, 240px));
+  }
+}
+
+@media (max-width: 480px) {
+  .nav-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap:     12px;
+    padding: 20px;
+    width:   100%;
+  }
+}
+
+/* ─── Navigation card ────────────────────────────────────────────────────── */
+
+.nav-card {
+  display:         flex;
+  flex-direction:  column;
+  align-items:     flex-start;
+  gap:             16px;
+  padding:         clamp(18px, 3vw, 28px);
+  background:      rgba(255, 255, 255, 0.03);
+  border:          1px solid rgba(255, 255, 255, 0.08);
+  border-radius:   16px;
+  text-decoration: none;
+  color:           #fff;
+  cursor:          pointer;
+  /* entrance state — animates when .open is added to overlay */
+  opacity:         0;
+  transform:       translateY(20px);
+  transition:      background 0.25s ease, border-color 0.25s ease,
+                   transform  0.25s ease, box-shadow 0.25s ease;
+}
+
+.nav-overlay.open .nav-card {
+  animation: nav-card-in 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.nav-card:hover {
+  background:   rgba(255, 255, 255, 0.07);
+  border-color: rgba(255, 255, 255, 0.20);
+  transform:    translateY(-3px);
+  box-shadow:   0 12px 40px rgba(255, 255, 255, 0.05);
+}
+
+@keyframes nav-card-in {
+  to {
+    opacity:   1;
+    transform: translateY(0);
+  }
+}
+
+/* ─── Card internals ─────────────────────────────────────────────────────── */
+
+.nav-card-icon {
+  width:           44px;
+  height:          44px;
+  display:         flex;
+  align-items:     center;
+  justify-content: center;
+  border-radius:   12px;
+  background:      rgba(255, 255, 255, 0.06);
+  border:          1px solid rgba(255, 255, 255, 0.08);
+  color:           rgba(255, 255, 255, 0.70);
+  flex-shrink:     0;
+  transition:      background 0.25s ease, color 0.25s ease;
+}
+
+.nav-card:hover .nav-card-icon {
+  background: rgba(255, 255, 255, 0.10);
+  color:      #fff;
+}
+
+.nav-card-text {
+  display:        flex;
+  flex-direction: column;
+  gap:            4px;
+}
+
+.nav-card-title {
+  font-family:    var(--font-sora);
+  font-weight:    600;
+  font-size:      clamp(13px, 1.2vw, 16px);
+  letter-spacing: -0.01em;
+  color:          rgba(255, 255, 255, 0.90);
+  display:        block;
+}
+
+.nav-card-desc {
+  font-family: var(--font-ubuntu);
+  font-weight: 300;
+  font-size:   clamp(11px, 1vw, 13px);
+  color:       rgba(255, 255, 255, 0.38);
+  display:     block;
+}
+
+/* ─── CTA shimmer ────────────────────────────────────────────────────────── */
+
+.cta-btn {
+  position:   relative;
+  overflow:   hidden;
+  transition: border-color 0.3s ease, color 0.3s ease, background 0.3s ease;
+}
+
+.cta-btn::before {
+  content:    '';
+  position:   absolute;
+  top:        0;
+  left:       -100%;
+  width:      100%;
+  height:     100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.06), transparent);
+  transition: left 0.55s ease;
+}
+
+.cta-btn:hover::before {
+  left: 100%;
 }
