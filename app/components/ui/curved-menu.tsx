@@ -27,29 +27,29 @@ interface iCurvedNavbarProps {
 // ─── Portfolio nav items ──────────────────────────────────────────────────────
 
 const portfolioNavItems: iNavItem[] = [
-  { heading: "Home",     href: "#home",     subheading: "Back to the beginning" },
-  { heading: "About",    href: "#about",    subheading: "Who I am"              },
-  { heading: "Gallery",  href: "#gallery",  subheading: "Featured work"         },
-  { heading: "Services", href: "#services", subheading: "What I offer"          },
-  { heading: "Contact",  href: "#contact",  subheading: "Get in touch"          },
+  { heading: "Home", href: "/", subheading: "Back to the beginning" },
+  { heading: "About", href: "/about", subheading: "Who I am" },
+  { heading: "Gallery", href: "/gallery", subheading: "Featured work" },
+  { heading: "Services", href: "/services", subheading: "What I offer" },
+  { heading: "Contact", href: "/contact", subheading: "Get in touch" },
 ];
 
 // ─── Slide animation ──────────────────────────────────────────────────────────
 
 const MENU_SLIDE = {
   initial: { x: "calc(100% + 100px)" },
-  enter:   { x: "0",                   transition: { duration: 0.8, ease: [0.76, 0, 0.24, 1] } },
-  exit:    { x: "calc(100% + 100px)",  transition: { duration: 0.8, ease: [0.76, 0, 0.24, 1] } },
+  enter: { x: "0", transition: { duration: 0.8, ease: [0.76, 0, 0.24, 1] } },
+  exit: { x: "calc(100% + 100px)", transition: { duration: 0.8, ease: [0.76, 0, 0.24, 1] } },
 };
 
 // ─── Social links ─────────────────────────────────────────────────────────────
 // Shared link data so both layouts use the same list.
 
 const socialLinks = [
-  { href: "https://linkedin.com",          label: "LinkedIn",   icon: Linkedin,  external: true  },
-  { href: "https://github.com",            label: "GitHub",     icon: Github,    external: true  },
-  { href: "https://twitter.com",           label: "Twitter / X", icon: Twitter,  external: true  },
-  { href: "mailto:hello@wylissesantos.com", label: "Email",     icon: Mail,      external: false },
+  { href: "https://linkedin.com", label: "LinkedIn", icon: Linkedin, external: true },
+  { href: "https://github.com", label: "GitHub", icon: Github, external: true },
+  { href: "https://twitter.com", label: "Twitter / X", icon: Twitter, external: true },
+  { href: "mailto:hello@wylissesantos.com", label: "Email", icon: Mail, external: false },
 ] as const;
 
 // Bottom row — mobile only (md:hidden)
@@ -88,14 +88,14 @@ const SideIcons: React.FC = () => (
 
 const NavLink: React.FC<iNavLinkProps> = ({ heading, href, subheading, setIsActive, index }) => {
   const ref = useRef<HTMLAnchorElement | null>(null);
-  const x   = useMotionValue(0);
-  const y   = useMotionValue(0);
+  const x = useMotionValue(0);
+  const y = useMotionValue(0);
 
   const handleMouseMove = (e: React.MouseEvent<HTMLAnchorElement>) => {
     if (!ref.current) return;
-    const rect   = ref.current.getBoundingClientRect();
-    x.set((e.clientX - rect.left) / rect.width  - 0.5);
-    y.set((e.clientY - rect.top)  / rect.height - 0.5);
+    const rect = ref.current.getBoundingClientRect();
+    x.set((e.clientX - rect.left) / rect.width - 0.5);
+    y.set((e.clientY - rect.top) / rect.height - 0.5);
   };
 
   return (
@@ -168,12 +168,12 @@ const Curve: React.FC = () => {
   if (h === 0) return null;
 
   const initialPath = `M100 0 L200 0 L200 ${h} L100 ${h} Q-100 ${h / 2} 100 0`;
-  const targetPath  = `M100 0 L200 0 L200 ${h} L100 ${h} Q100  ${h / 2} 100 0`;
+  const targetPath = `M100 0 L200 0 L200 ${h} L100 ${h} Q100  ${h / 2} 100 0`;
 
   const curve = {
     initial: { d: initialPath },
-    enter:   { d: targetPath,   transition: { duration: 1,   ease: [0.76, 0, 0.24, 1] } },
-    exit:    { d: initialPath,  transition: { duration: 0.8, ease: [0.76, 0, 0.24, 1] } },
+    enter: { d: targetPath, transition: { duration: 1, ease: [0.76, 0, 0.24, 1] } },
+    exit: { d: initialPath, transition: { duration: 0.8, ease: [0.76, 0, 0.24, 1] } },
   };
 
   return (
@@ -274,7 +274,7 @@ export const CurvedNavMenu: React.FC<{ isOpen: boolean; onClose: () => void }> =
 
 const Header: React.FC<{ navItems?: iNavItem[]; footer?: React.ReactNode }> = ({
   navItems = portfolioNavItems,
-  footer   = <MenuFooter />,
+  footer = <MenuFooter />,
 }) => {
   const [isActive, setIsActive] = useState(false);
 
