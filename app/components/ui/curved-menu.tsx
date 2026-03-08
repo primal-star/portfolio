@@ -3,6 +3,7 @@
 import React, { useState, useRef, useEffect } from "react";
 import { motion, useMotionValue, AnimatePresence } from "framer-motion";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { Linkedin, Github, Twitter, Mail, X } from "lucide-react";
 
 // ─── Types ───────────────────────────────────────────────────────────────────
@@ -16,12 +17,14 @@ interface iNavItem {
 interface iNavLinkProps extends iNavItem {
   setIsActive: (v: boolean) => void;
   index: number;
+  isCurrentPage: boolean;
 }
 
 interface iCurvedNavbarProps {
   setIsActive: (v: boolean) => void;
   navItems: iNavItem[];
   footer?: React.ReactNode;
+  currentPath: string;
 }
 
 // ─── Portfolio nav items ──────────────────────────────────────────────────────
@@ -86,7 +89,7 @@ const SideIcons: React.FC = () => (
 
 // ─── Individual nav link with letter-by-letter hover ─────────────────────────
 
-const NavLink: React.FC<iNavLinkProps> = ({ heading, href, subheading, setIsActive, index }) => {
+const NavLink: React.FC<iNavLinkProps> = ({ heading, href, subheading, setIsActive, index, isCurrentPage }) => {
   const ref = useRef<HTMLAnchorElement | null>(null);
   const x = useMotionValue(0);
   const y = useMotionValue(0);
@@ -102,7 +105,9 @@ const NavLink: React.FC<iNavLinkProps> = ({ heading, href, subheading, setIsActi
     <motion.div
       initial="initial"
       whileHover="whileHover"
-      className="group relative flex flex-col border-b border-black/20 py-5 md:py-7 transition-colors duration-500"
+      className={`group relative flex flex-col border-b border-black/20 py-5 md:py-7 transition-colors duration-500 ${
+        isCurrentPage ? "bg-black/[0.03]" : ""
+      }`}
     >
       <Link
         ref={ref}
@@ -112,7 +117,9 @@ const NavLink: React.FC<iNavLinkProps> = ({ heading, href, subheading, setIsActi
         className="flex items-start gap-3 uppercase"
       >
         {/* Index number */}
-        <span className="text-black/30 text-3xl font-thin tabular-nums mt-0.5">
+        <span className={`text-3xl font-thin tabular-nums mt-0.5 ${
+          isCurrentPage ? "text-black/60" : "text-black/30"
+        }`}>
           {String(index).padStart(2, "0")}.
         </span>
 
@@ -121,7 +128,9 @@ const NavLink: React.FC<iNavLinkProps> = ({ heading, href, subheading, setIsActi
           <motion.span
             variants={{ initial: { x: 0 }, whileHover: { x: -12 } }}
             transition={{ type: "spring", staggerChildren: 0.04, delayChildren: 0.1 }}
-            className="block text-3xl md:text-4xl font-extralight text-black"
+            className={`block text-3xl md:text-4xl ${
+              isCurrentPage ? "font-normal text-black" : "font-extralight text-black"
+            }`}
           >
             {heading.split("").map((letter, i) => (
               <motion.span
@@ -135,17 +144,25 @@ const NavLink: React.FC<iNavLinkProps> = ({ heading, href, subheading, setIsActi
             ))}
           </motion.span>
 
-          {/* Subheading fades in on hover */}
+          {/* Subheading - always visible if current page, fades in on hover otherwise */}
           {subheading && (
             <motion.span
-              variants={{ initial: { opacity: 0, y: 4 }, whileHover: { opacity: 1, y: 0 } }}
+              variants={isCurrentPage ? {} : { initial: { opacity: 0, y: 4 }, whileHover: { opacity: 1, y: 0 } }}
+              initial={isCurrentPage ? { opacity: 1, y: 0 } : "initial"}
               transition={{ duration: 0.2 }}
-              className="text-xs text-black/40 font-light tracking-wider lowercase"
+              className={`text-xs font-light tracking-wider lowercase ${
+                isCurrentPage ? "text-black/60" : "text-black/40"
+              }`}
             >
-              {subheading}
+              {isCurrentPage ? "You are here" : subheading}
             </motion.span>
           )}
         </div>
+
+        {/* Active indicator dot */}
+        {isCurrentPage && (
+          <span className="ml-auto mr-2 mt-3 w-2 h-2 rounded-full bg-black/40" />
+        )}
       </Link>
     </motion.div>
   );
@@ -188,13 +205,13 @@ const Curve: React.FC = () => {
 
 // ─── Curved navbar panel ──────────────────────────────────────────────────────
 
-const CurvedNavbar: React.FC<iCurvedNavbarProps> = ({ setIsActive, navItems, footer }) => (
+const CurvedNavbar: React.FC<iCurvedNavbarProps> = ({ setIsActive, navItems, footer, currentPath }) => (
   <motion.div
     variants={MENU_SLIDE}
     initial="initial"
     animate="enter"
     exit="exit"
-    className="h-[100dvh] w-screen max-w-lg fixed right-0 top-0 z-40 bg-white"
+    className="h-[100dvh] w-screen max-w-lg fixed right-0 top-0 z-50 bg-white"
   >
     {/* ── Two-column layout on desktop ── */}
     <div className="h-full flex flex-row">
@@ -223,6 +240,7 @@ const CurvedNavbar: React.FC<iCurvedNavbarProps> = ({ setIsActive, navItems, foo
               {...item}
               setIsActive={setIsActive}
               index={i + 1}
+              isCurrentPage={currentPath === item.href}
             />
           ))}
         </div>
@@ -237,6 +255,34 @@ const CurvedNavbar: React.FC<iCurvedNavbarProps> = ({ setIsActive, navItems, foo
   </motion.div>
 );
 
+// ─── Glassmorphic backdrop ────────────────────────────────────────────────────
+
+const BACKDROP_VARIANTS = {
+  initial: { opacity: 0 },
+  enter: { opacity: 1, transition: { duration: 0.5, ease: [0.76, 0, 0.24, 1] } },
+  exit: { opacity: 0, transition: { duration: 0.4, ease: [0.76, 0, 0.24, 1], delay: 0.2 } },
+};
+
+const GlassBackdrop: React.FC<{ onClick: () => void }> = ({ onClick }) => (
+  <motion.div
+    variants={BACKDROP_VARIANTS}
+    initial="initial"
+    animate="enter"
+    exit="exit"
+    onClick={onClick}
+    style={{
+      position: "fixed",
+      inset: 0,
+      zIndex: 40,
+      background: "rgba(0, 0, 0, 0.6)",
+      backdropFilter: "blur(12px)",
+      WebkitBackdropFilter: "blur(12px)",
+      cursor: "pointer",
+    }}
+    aria-hidden="true"
+  />
+);
+
 // ─── Controlled export (used by HeroSection) ─────────────────────────────────
 // Wrap with AnimatePresence so exit animations play when isOpen → false.
 
@@ -244,6 +290,8 @@ export const CurvedNavMenu: React.FC<{ isOpen: boolean; onClose: () => void }> =
   isOpen,
   onClose,
 }) => {
+  const pathname = usePathname();
+
   // Escape key + body scroll lock
   useEffect(() => {
     const handleKey = (e: KeyboardEvent) => { if (e.key === "Escape") onClose(); };
@@ -260,11 +308,15 @@ export const CurvedNavMenu: React.FC<{ isOpen: boolean; onClose: () => void }> =
   return (
     <AnimatePresence mode="wait">
       {isOpen && (
-        <CurvedNavbar
-          setIsActive={onClose}
-          navItems={portfolioNavItems}
-          footer={<MenuFooter />}
-        />
+        <>
+          <GlassBackdrop onClick={onClose} />
+          <CurvedNavbar
+            setIsActive={onClose}
+            navItems={portfolioNavItems}
+            footer={<MenuFooter />}
+            currentPath={pathname}
+          />
+        </>
       )}
     </AnimatePresence>
   );
@@ -277,6 +329,7 @@ const Header: React.FC<{ navItems?: iNavItem[]; footer?: React.ReactNode }> = ({
   footer = <MenuFooter />,
 }) => {
   const [isActive, setIsActive] = useState(false);
+  const pathname = usePathname();
 
   return (
     <>
@@ -297,7 +350,10 @@ const Header: React.FC<{ navItems?: iNavItem[]; footer?: React.ReactNode }> = ({
 
       <AnimatePresence mode="wait">
         {isActive && (
-          <CurvedNavbar setIsActive={setIsActive} navItems={navItems} footer={footer} />
+          <>
+            <GlassBackdrop onClick={() => setIsActive(false)} />
+            <CurvedNavbar setIsActive={setIsActive} navItems={navItems} footer={footer} currentPath={pathname} />
+          </>
         )}
       </AnimatePresence>
     </>

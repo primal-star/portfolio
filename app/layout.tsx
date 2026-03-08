@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Sora, Ubuntu } from "next/font/google";
 import "./globals.css";
+import GlobalNav from "./components/GlobalNav";
 
 const sora = Sora({
   variable: "--font-sora",
@@ -27,6 +28,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className={`${sora.variable} ${ubuntu.variable} antialiased`}>
+        <GlobalNav />
         {children}
       </body>
     </html>
