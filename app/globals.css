@@ -957,3 +957,78 @@ body {
     grid-template-columns: 1fr 1fr;
   }
 }
+
+/* ─── Contact: split layout ──────────────────────────────────────────────── */
+
+.contact-split {
+  display:               grid;
+  grid-template-columns: 38fr 62fr;
+  gap:                   clamp(40px, 6vw, 90px);
+  align-items:           start;
+}
+
+@media (max-width: 960px) {
+  .contact-split {
+    grid-template-columns: 1fr;
+    gap:                   48px;
+  }
+}
+
+/* ─── Contact: name + email two-column row ───────────────────────────────── */
+
+.contact-field-row {
+  display:               grid;
+  grid-template-columns: 1fr 1fr;
+  gap:                   clamp(16px, 3vw, 28px);
+}
+
+@media (max-width: 560px) {
+  .contact-field-row {
+    grid-template-columns: 1fr;
+    gap:                   0;
+  }
+}
+
+/* ─── Contact: channel links ──────────────────────────────────────────────── */
+
+.contact-channel-link {
+  display:         flex;
+  align-items:     center;
+  gap:             10px;
+  text-decoration: none;
+  color:           rgba(255, 255, 255, 0.35);
+  transition:      color 0.2s ease;
+  position:        relative;
+}
+
+.contact-channel-link:hover {
+  color: rgba(255, 255, 255, 0.70);
+}
+
+.contact-channel-icon {
+  width:           28px;
+  height:          28px;
+  display:         flex;
+  align-items:     center;
+  justify-content: center;
+  border-radius:   8px;
+  border:          1px solid rgba(255, 255, 255, 0.08);
+  background:      rgba(255, 255, 255, 0.03);
+  flex-shrink:     0;
+  transition:      border-color 0.2s, background 0.2s;
+}
+
+.contact-channel-link:hover .contact-channel-icon {
+  border-color: rgba(255, 255, 255, 0.18);
+  background:   rgba(255, 255, 255, 0.06);
+}
+
+.contact-channel-value {
+  font-family:    var(--font-ubuntu);
+  font-weight:    300;
+  font-size:      12px;
+  letter-spacing: 0.03em;
+  overflow:       hidden;
+  text-overflow:  ellipsis;
+  white-space:    nowrap;
+}
