@@ -693,3 +693,96 @@ body {
     transition-duration:       0.01ms !important;
   }
 }
+
+/* ─── Services: constellation showcase grid ──────────────────────────────── */
+
+.services-grid {
+  display:               grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap:                   clamp(14px, 2vw, 24px);
+  align-items:           start;
+}
+
+@media (max-width: 1024px) {
+  .services-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .services-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .services-grid > * {
+    margin-top: 0 !important;
+  }
+}
+
+/* ─── Services: process timeline ─────────────────────────────────────────── */
+
+.process-timeline-desktop { display: block; }
+.process-timeline-mobile  { display: none;  }
+
+@media (max-width: 768px) {
+  .process-timeline-desktop { display: none;  }
+  .process-timeline-mobile  { display: block; }
+}
+
+/* ─── Services: results metrics ──────────────────────────────────────────── */
+
+.results-metrics {
+  display:               grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap:                   0;
+  border-top:            1px solid rgba(255, 255, 255, 0.07);
+}
+
+@media (max-width: 900px) {
+  .results-metrics {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .results-metrics {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ─── Services: case studies grid ────────────────────────────────────────── */
+
+.case-studies-grid {
+  display:               grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap:                   clamp(14px, 2vw, 24px);
+  align-items:           start;
+}
+
+@media (max-width: 900px) {
+  .case-studies-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .case-studies-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ─── Services: FAQ layout ───────────────────────────────────────────────── */
+
+.faq-layout {
+  display:               grid;
+  grid-template-columns: 1fr 2fr;
+  gap:                   clamp(48px, 8vw, 120px);
+  align-items:           start;
+}
+
+@media (max-width: 768px) {
+  .faq-layout {
+    grid-template-columns: 1fr;
+    gap:                   40px;
+  }
+}
