@@ -530,9 +530,24 @@ export default function ContactForm() {
       return;
     }
     setStatus("sending");
-    // Replace with real API/Formspree call
-    await new Promise((r) => setTimeout(r, 1400));
-    setStatus("success");
+
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(form),
+      });
+
+      if (!response.ok) {
+        const data = await response.json();
+        throw new Error(data.error || "Failed to send");
+      }
+
+      setStatus("success");
+    } catch (error) {
+      console.error("Form submission error:", error);
+      setStatus("error");
+    }
   };
 
   const handleReset = () => {
