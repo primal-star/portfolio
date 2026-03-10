@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { X, ChevronLeft, ChevronRight, ExternalLink, Github } from "lucide-react";
 import type { Project } from "./projectData";
+import MediaItem from "./MediaItem";
 
 interface Props {
   project: Project | null;
@@ -12,11 +13,11 @@ interface Props {
   onNavigate: (project: Project) => void;
 }
 
-function ImageCarousel({ images, gradient }: { images: Project["images"]; gradient: string }) {
+function MediaCarousel({ media, gradient }: { media: Project["media"]; gradient: string }) {
   const [current, setCurrent] = useState(0);
 
-  const prev = () => setCurrent((c) => (c - 1 + images.length) % images.length);
-  const next = () => setCurrent((c) => (c + 1) % images.length);
+  const prev = () => setCurrent((c) => (c - 1 + media.length) % media.length);
+  const next = () => setCurrent((c) => (c + 1) % media.length);
 
   return (
     <div style={{ position: "relative", width: "100%", height: "clamp(240px, 38vh, 460px)", overflow: "hidden" }}>
@@ -30,56 +31,49 @@ function ImageCarousel({ images, gradient }: { images: Project["images"]; gradie
           style={{
             position: "absolute",
             inset: 0,
-            background: images[current].gradient,
             display: "flex",
             alignItems: "center",
             justifyContent: "center",
           }}
         >
-          {/* Decorative grid overlay */}
-          <div
-            style={{
-              position: "absolute",
-              inset: 0,
-              backgroundImage: `
-                linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px)
-              `,
-              backgroundSize: "40px 40px",
-            }}
+          <MediaItem
+            media={media[current]}
+            style={{ borderRadius: 0 }}
           />
-          {/* Screen label */}
-          <div style={{ textAlign: "center", position: "relative", zIndex: 1, padding: "20px" }}>
-            <div
-              style={{
-                fontFamily: "var(--font-sora)",
-                fontWeight: 600,
-                fontSize: "clamp(14px, 1.5vw, 18px)",
-                color: "rgba(255,255,255,0.60)",
-                letterSpacing: "-0.01em",
-                marginBottom: "8px",
-              }}
-            >
-              {images[current].label}
+          {/* Screen label overlay (when no src) */}
+          {!media[current].src && (
+            <div style={{ textAlign: "center", position: "absolute", zIndex: 1, padding: "20px" }}>
+              <div
+                style={{
+                  fontFamily: "var(--font-sora)",
+                  fontWeight: 600,
+                  fontSize: "clamp(14px, 1.5vw, 18px)",
+                  color: "rgba(255,255,255,0.60)",
+                  letterSpacing: "-0.01em",
+                  marginBottom: "8px",
+                }}
+              >
+                {media[current].label}
+              </div>
+              <div
+                style={{
+                  width: "40px",
+                  height: "1px",
+                  background: "rgba(255,255,255,0.20)",
+                  margin: "0 auto",
+                }}
+              />
             </div>
-            <div
-              style={{
-                width: "40px",
-                height: "1px",
-                background: "rgba(255,255,255,0.20)",
-                margin: "0 auto",
-              }}
-            />
-          </div>
+          )}
         </motion.div>
       </AnimatePresence>
 
       {/* Navigation arrows */}
-      {images.length > 1 && (
+      {media.length > 1 && (
         <>
           <button
             onClick={prev}
-            aria-label="Previous screenshot"
+            aria-label="Previous media"
             style={{
               position: "absolute",
               left: "16px",
@@ -104,7 +98,7 @@ function ImageCarousel({ images, gradient }: { images: Project["images"]; gradie
 
           <button
             onClick={next}
-            aria-label="Next screenshot"
+            aria-label="Next media"
             style={{
               position: "absolute",
               right: "16px",
@@ -139,7 +133,7 @@ function ImageCarousel({ images, gradient }: { images: Project["images"]; gradie
               zIndex: 2,
             }}
           >
-            {images.map((_, i) => (
+            {media.map((_, i) => (
               <button
                 key={i}
                 onClick={() => setCurrent(i)}
@@ -252,8 +246,8 @@ export default function ProjectModal({ project, projects, onClose, onNavigate }:
               pointerEvents: "auto",
             }}
           >
-            {/* Image carousel */}
-            <ImageCarousel images={project.images} gradient={project.gradient} />
+            {/* Media carousel */}
+            <MediaCarousel media={project.media} gradient={project.gradient} />
 
             {/* Content */}
             <div style={{ padding: "clamp(24px, 4vw, 48px)" }}>

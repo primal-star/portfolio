@@ -3,6 +3,7 @@
 import { motion } from "framer-motion";
 import { useState } from "react";
 import { gridProjects, Project } from "./projectData";
+import MediaItem from "./MediaItem";
 
 interface ProjectCardProps {
   project: Project;
@@ -25,34 +26,43 @@ function ProjectCard({ project, onOpen, delay }: ProjectCardProps) {
       onMouseLeave={() => setHovered(false)}
       style={{ cursor: "pointer", position: "relative", overflow: "hidden" }}
     >
-      {/* Background gradient */}
+      {/* Background media or gradient */}
       <motion.div
         animate={{ scale: hovered ? 1.05 : 1 }}
         transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
         style={{
           position: "absolute",
           inset: 0,
-          background: project.gradient,
           borderRadius: "inherit",
+          overflow: "hidden",
         }}
-      />
-
-      {/* Image placeholder pattern */}
-      <div
-        style={{
-          position: "absolute",
-          inset: 0,
-          background: `repeating-linear-gradient(
-            -45deg,
-            transparent,
-            transparent 20px,
-            rgba(255,255,255,0.012) 20px,
-            rgba(255,255,255,0.012) 21px
-          )`,
-          borderRadius: "inherit",
-          pointerEvents: "none",
-        }}
-      />
+      >
+        {project.media[0]?.src ? (
+          <MediaItem
+            media={project.media[0]}
+            style={{ borderRadius: "inherit" }}
+          />
+        ) : (
+          <>
+            <div style={{ position: "absolute", inset: 0, background: project.gradient }} />
+            {/* Pattern overlay for gradient fallback */}
+            <div
+              style={{
+                position: "absolute",
+                inset: 0,
+                background: `repeating-linear-gradient(
+                  -45deg,
+                  transparent,
+                  transparent 20px,
+                  rgba(255,255,255,0.012) 20px,
+                  rgba(255,255,255,0.012) 21px
+                )`,
+                pointerEvents: "none",
+              }}
+            />
+          </>
+        )}
+      </motion.div>
 
       {/* Hover overlay — expanded info */}
       <motion.div

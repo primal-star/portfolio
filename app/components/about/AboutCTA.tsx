@@ -92,7 +92,7 @@ export default function AboutCTA() {
               {/* Pulse ring */}
               <div className="cta-pulse-ring" />
 
-              <a href="#contact">
+              <a href="/contact">
                 <button
                   className="cta-btn"
                   style={{

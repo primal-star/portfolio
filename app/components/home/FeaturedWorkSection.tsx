@@ -5,46 +5,10 @@ import { motion, useScroll, useTransform } from "framer-motion";
 import Link from "next/link";
 import FloatingCard from "../motion/FloatingCard";
 import MagneticElement from "../motion/MagneticElement";
+import { featuredProjects as allFeaturedProjects, Project } from "@/app/data/projects";
 
-interface Project {
-  id: string;
-  title: string;
-  tagline: string;
-  stack: string[];
-  gradient: string;
-  year: string;
-  category: string;
-}
-
-const featuredProjects: Project[] = [
-  {
-    id: "kondoverse",
-    title: "Kondoverse",
-    tagline: "Next-gen real estate platform handling 50k+ monthly property searches.",
-    stack: ["Next.js", "PostgreSQL", "Redis"],
-    gradient: "linear-gradient(135deg, #0a0a1a 0%, #0d1a2e 40%, #081825 100%)",
-    year: "2024",
-    category: "Real Estate Platform",
-  },
-  {
-    id: "saas-dashboard",
-    title: "DataPulse",
-    tagline: "Real-time analytics dashboard serving 200k+ monthly active users.",
-    stack: ["React", "Supabase", "WebSocket"],
-    gradient: "linear-gradient(135deg, #0f0a1a 0%, #1a1030 40%, #120a22 100%)",
-    year: "2023",
-    category: "SaaS / Analytics",
-  },
-  {
-    id: "devdocs",
-    title: "DevDocs",
-    tagline: "Documentation platform that cut developer onboarding by 85%.",
-    stack: ["TypeScript", "GraphQL", "MDX"],
-    gradient: "linear-gradient(135deg, #0a1a0f 0%, #0f2218 40%, #0a1a0f 100%)",
-    year: "2023",
-    category: "Developer Tools",
-  },
-];
+// Take only the first 3 featured projects for the home page
+const featuredProjects = allFeaturedProjects.slice(0, 3);
 
 function ProjectCard({ project, index }: { project: Project; index: number }) {
   const ref = useRef<HTMLDivElement>(null);

@@ -3,6 +3,7 @@
 import { motion, useScroll, useTransform } from "framer-motion";
 import { useRef, useState } from "react";
 import { featuredProjects, Project } from "./projectData";
+import MediaItem from "./MediaItem";
 
 interface FeaturedCardProps {
   project: Project;
@@ -53,7 +54,7 @@ function FeaturedCard({ project, index, onOpen }: FeaturedCardProps) {
             }}
           />
 
-          {/* Image grid overlay — abstract screenshot placeholders */}
+          {/* Media grid overlay */}
           <div
             style={{
               position: "absolute",
@@ -65,36 +66,21 @@ function FeaturedCard({ project, index, onOpen }: FeaturedCardProps) {
               pointerEvents: "none",
             }}
           >
-            {project.images.map((img, i) => (
+            {project.media.map((item, i) => (
               <motion.div
-                key={img.label}
+                key={item.label}
                 initial={{ opacity: 0, scale: 0.96 }}
                 whileInView={{ opacity: 1, scale: 1 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.9, delay: 0.2 + i * 0.1, ease: [0.16, 1, 0.3, 1] }}
                 style={{
-                  background: img.gradient,
                   borderRadius: "8px",
                   border: "1px solid rgba(255,255,255,0.06)",
                   position: "relative",
                   overflow: "hidden",
                 }}
               >
-                <div
-                  style={{
-                    position: "absolute",
-                    bottom: "10px",
-                    left: "14px",
-                    fontFamily: "var(--font-ubuntu)",
-                    fontWeight: 300,
-                    fontSize: "9px",
-                    letterSpacing: "0.22em",
-                    color: "rgba(255,255,255,0.28)",
-                    textTransform: "uppercase",
-                  }}
-                >
-                  {img.label}
-                </div>
+                <MediaItem media={item} showLabel style={{ borderRadius: "8px" }} />
               </motion.div>
             ))}
           </div>

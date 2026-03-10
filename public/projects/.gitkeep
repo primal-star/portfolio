@@ -1,0 +1,42 @@
+# Project Media Assets
+
+Place your project media files here.
+
+## Folder Structure
+```
+/public/projects/
+├── ndemin/
+│   ├── demo.mp4           # Video walkthrough
+│   ├── poster.jpg         # Video thumbnail
+│   └── screenshot.png     # Static screenshot
+├── welina/
+│   └── ...
+└── [project-id]/
+    └── ...
+```
+
+## Usage in projects.ts
+
+```typescript
+media: [
+  {
+    type: "video",
+    label: "App Demo",
+    src: "/projects/ndemin/demo.mp4",
+    poster: "/projects/ndemin/poster.jpg",
+    gradient: "linear-gradient(...)", // fallback
+  },
+  {
+    type: "image",
+    label: "Dashboard",
+    src: "/projects/ndemin/screenshot.png",
+    gradient: "linear-gradient(...)", // fallback
+  },
+]
+```
+
+## Video specs
+- Format: MP4 (H.264)
+- Max size: ~5MB recommended
+- Resolution: 1920x1080 or 1280x720
+- Videos autoplay muted on hover

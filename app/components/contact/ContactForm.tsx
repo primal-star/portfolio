@@ -4,6 +4,7 @@ import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import CityMapBackground from "./CityMapBackground";
 import FormSuccess from "./FormSuccess";
+import { contact } from "@/app/data/contact";
 
 // ── Types ─────────────────────────────────────────────────────────────────────
 
@@ -23,8 +24,8 @@ const PROJECT_TYPES = ["Web App", "Mobile", "Platform", "Consulting", "Other"];
 const CHANNELS = [
   {
     label: "Email",
-    value: "hello@wylisse.com",
-    href: "mailto:hello@wylisse.com",
+    value: contact.email,
+    href: `mailto:${contact.email}`,
     icon: (
       <svg width="13" height="13" viewBox="0 0 13 13" fill="none">
         <rect x="1" y="2.5" width="11" height="8" rx="1.5" stroke="currentColor" strokeWidth="1.1"/>
@@ -33,30 +34,25 @@ const CHANNELS = [
     ),
   },
   {
-    label: "LinkedIn",
-    value: "linkedin.com/in/wylisse",
-    href: "https://linkedin.com/in/wylisse",
+    label: "Phone",
+    value: contact.phone,
+    href: `tel:${contact.phone.replace(/\s/g, "")}`,
     icon: (
       <svg width="13" height="13" viewBox="0 0 13 13" fill="none">
-        <rect x="1" y="1" width="11" height="11" rx="2" stroke="currentColor" strokeWidth="1.1"/>
-        <path d="M3.5 5.5v4M3.5 4v.01M6.5 9.5V7c0-.83.42-1.5 1.25-1.5S9 6.17 9 7v2.5"
-          stroke="currentColor" strokeWidth="1.1" strokeLinecap="round"/>
+        <path d="M2.5 1.5h2.5l1 3-1.5 1c.5 1.5 1.5 2.5 3 3l1-1.5 3 1v2.5c0 .5-.5 1-1 1-5.5 0-9-3.5-9-9 0-.5.5-1 1-1z"
+          stroke="currentColor" strokeWidth="1.1" strokeLinecap="round" strokeLinejoin="round"/>
       </svg>
     ),
   },
   {
-    label: "GitHub",
-    value: "github.com/wylisse",
-    href: "https://github.com/wylisse",
+    label: "Location",
+    value: contact.location,
+    href: `https://maps.google.com/?q=${encodeURIComponent(contact.location)}`,
     icon: (
       <svg width="13" height="13" viewBox="0 0 13 13" fill="none">
-        <path d="M6.5 1C3.46 1 1 3.46 1 6.5c0 2.43 1.57 4.49 3.75 5.22.27.05.37-.12.37-.26v-.93
-          c-1.52.33-1.84-.74-1.84-.74-.25-.63-.61-.8-.61-.8-.5-.34.04-.33.04-.33.55.04.84.57.84.57
-          .49.84 1.28.6 1.6.46.05-.36.19-.6.35-.74-1.21-.14-2.49-.61-2.49-2.7 0-.6.21-1.08.56-1.47
-          -.06-.14-.24-.7.05-1.45 0 0 .46-.15 1.5.56A5.2 5.2 0 016.5 4.52c.46 0 .93.06 1.37.18
-          1.04-.71 1.5-.56 1.5-.56.3.75.11 1.31.05 1.45.35.39.56.87.56 1.47 0 2.1-1.28 2.56-2.5 2.7
-          .2.17.37.51.37 1.02v1.52c0 .15.1.32.38.26A5.502 5.502 0 0012 6.5C12 3.46 9.54 1 6.5 1z"
-          fill="currentColor"/>
+        <path d="M6.5 1C4.01 1 2 3.01 2 5.5c0 3.5 4.5 6.5 4.5 6.5s4.5-3 4.5-6.5C11 3.01 8.99 1 6.5 1z"
+          stroke="currentColor" strokeWidth="1.1"/>
+        <circle cx="6.5" cy="5.5" r="1.5" stroke="currentColor" strokeWidth="1.1"/>
       </svg>
     ),
   },
@@ -688,7 +684,7 @@ export default function ContactForm() {
                           marginTop: "-16px",
                         }}
                       >
-                        Something went wrong. Email directly: hello@wylisse.com
+                        Something went wrong. Email directly: {contact.email}
                       </motion.div>
                     )}
                   </AnimatePresence>

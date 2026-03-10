@@ -17,9 +17,9 @@ export default function GalleryCTA() {
       }}
     >
       {/* Ambient blobs */}
-      <OrganicBlob size={540} x="-10%" y="5%"  duration={20} color="rgba(255,255,255,0.012)" blur={100} />
-      <OrganicBlob size={380} x="62%" y="30%"  duration={17} color="rgba(255,255,255,0.010)" blur={80}  />
-      <OrganicBlob size={260} x="32%" y="-12%" duration={24} color="rgba(255,255,255,0.009)" blur={65}  />
+      <OrganicBlob size={540} x="-10%" y="5%" duration={20} color="rgba(255,255,255,0.012)" blur={100} />
+      <OrganicBlob size={380} x="62%" y="30%" duration={17} color="rgba(255,255,255,0.010)" blur={80} />
+      <OrganicBlob size={260} x="32%" y="-12%" duration={24} color="rgba(255,255,255,0.009)" blur={65} />
 
       {/* Ghost word */}
       <div
@@ -110,7 +110,7 @@ export default function GalleryCTA() {
           <MagneticElement strength={0.28}>
             <div style={{ position: "relative", display: "inline-block" }}>
               <div className="cta-pulse-ring" />
-              <a href="#contact">
+              <a href="/contact">
                 <button
                   className="cta-btn"
                   style={{
@@ -154,7 +154,7 @@ export default function GalleryCTA() {
         >
           <MagneticElement strength={0.15}>
             <a
-              href="mailto:hello@wylisse.com"
+              href="mailto:santoscerenic@kondoverse.com"
               style={{
                 fontFamily: "var(--font-ubuntu)",
                 fontWeight: 300,
@@ -171,7 +171,7 @@ export default function GalleryCTA() {
                 (e.currentTarget.style.color = "rgba(255,255,255,0.28)")
               }
             >
-              Or email hello@wylisse.com
+              Or email santoscerenic@kondoverse.com
             </a>
           </MagneticElement>
         </motion.div>

@@ -31,30 +31,31 @@ export default function GlobalNav() {
       >
         {/* Left: Back to home OR Search on homepage */}
         {isHome ? (
-          <button
-            aria-label="Search"
-            style={{
-              background: "transparent",
-              border: "none",
-              cursor: "pointer",
-              padding: 0,
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-            }}
-          >
-            <svg
-              width="18"
-              height="18"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="rgba(255,255,255,0.45)"
-              strokeWidth="1.5"
-            >
-              <circle cx="11" cy="11" r="8" />
-              <path d="m21 21-4.35-4.35" />
-            </svg>
-          </button>
+          // <button
+          //   aria-label="Search"
+          //   style={{
+          //     background: "transparent",
+          //     border: "none",
+          //     cursor: "pointer",
+          //     padding: 0,
+          //     display: "flex",
+          //     alignItems: "center",
+          //     justifyContent: "center",
+          //   }}
+          // >
+          //   <svg
+          //     width="18"
+          //     height="18"
+          //     viewBox="0 0 24 24"
+          //     fill="none"
+          //     stroke="rgba(255,255,255,0.45)"
+          //     strokeWidth="1.5"
+          //   >
+          //     <circle cx="11" cy="11" r="8" />
+          //     <path d="m21 21-4.35-4.35" />
+          //   </svg>
+          // </button>
+          <></>
         ) : (
           <Link
             href="/"
@@ -98,7 +99,7 @@ export default function GlobalNav() {
             (e.currentTarget.style.color = "rgba(255,255,255,0.50)")
           }
         >
-          ///
+          SW
         </Link>
 
         {/* Right: Menu button */}

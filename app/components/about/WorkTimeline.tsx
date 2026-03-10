@@ -2,44 +2,11 @@
 
 import { useRef } from "react";
 import { motion, useScroll, useInView } from "framer-motion";
+import { experience, type ExperienceItem } from "@/app/data/experience";
 
-interface TimelineItem {
-  year: string;
-  title: string;
-  company: string;
-  description: string;
-}
+type TimelineItem = ExperienceItem;
 
-const timelineData: TimelineItem[] = [
-  {
-    year: "2024 – Present",
-    title: "Senior Software Engineer",
-    company: "Kondoverse",
-    description:
-      "Leading architecture decisions for a next-generation real-estate platform. Driving engineering culture and mentoring junior devs.",
-  },
-  {
-    year: "2022 – 2024",
-    title: "Full-Stack Engineer",
-    company: "TechLabs",
-    description:
-      "Built high-traffic APIs and React frontends serving 200k+ monthly users. Reduced p99 latency by 40%.",
-  },
-  {
-    year: "2020 – 2022",
-    title: "Frontend Engineer",
-    company: "PixelCraft Agency",
-    description:
-      "Delivered polished web experiences for a range of clients — from startups to Fortune 500 brands.",
-  },
-  {
-    year: "2018 – 2020",
-    title: "Junior Developer",
-    company: "StartupX",
-    description:
-      "First professional role. Learned fast, shipped often, and fell in love with the craft of building software.",
-  },
-];
+const timelineData: TimelineItem[] = experience;
 
 // Desktop: alternating left/right entry
 function DesktopEntry({

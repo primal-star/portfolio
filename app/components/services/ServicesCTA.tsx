@@ -16,7 +16,7 @@ export default function ServicesCTA() {
       }}
     >
       {/* Converging ambient blobs */}
-      <OrganicBlob size={520} x="-8%" y="8%"  duration={17} color="rgba(255,255,255,0.013)" blur={95} />
+      <OrganicBlob size={520} x="-8%" y="8%" duration={17} color="rgba(255,255,255,0.013)" blur={95} />
       <OrganicBlob size={400} x="58%" y="38%" duration={14} color="rgba(255,255,255,0.011)" blur={85} />
       <OrganicBlob size={290} x="28%" y="-8%" duration={21} color="rgba(255,255,255,0.010)" blur={70} />
 
@@ -100,7 +100,7 @@ export default function ServicesCTA() {
           <MagneticElement strength={0.28}>
             <div style={{ position: "relative", display: "inline-block" }}>
               <div className="cta-pulse-ring" />
-              <a href="#contact">
+              <a href="/contact">
                 <button
                   className="cta-btn"
                   style={{
@@ -144,7 +144,7 @@ export default function ServicesCTA() {
         >
           <MagneticElement strength={0.15}>
             <a
-              href="mailto:hello@wylisse.com"
+              href="mailto:santoscerenic@kondoverse.com"
               style={{
                 fontFamily: "var(--font-ubuntu)",
                 fontWeight: 300,
@@ -161,7 +161,7 @@ export default function ServicesCTA() {
                 (e.currentTarget.style.color = "rgba(255,255,255,0.28)")
               }
             >
-              Or email hello@wylisse.com
+              Or email santoscerenic@kondoverse.com
             </a>
           </MagneticElement>
         </motion.div>

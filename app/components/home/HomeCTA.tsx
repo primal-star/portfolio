@@ -196,7 +196,7 @@ export default function HomeCTA() {
               >
                 <span>Start a Conversation</span>
                 <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
-                  <path d="M2 7h10M7 2l5 5-5 5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+                  <path d="M2 7h10M7 2l5 5-5 5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
                 </svg>
               </Link>
             </MagneticElement>
@@ -264,7 +264,7 @@ export default function HomeCTA() {
               }}
             >
               <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
-                <path d="M7 1v12M1 7h12" stroke="currentColor" strokeWidth="1" strokeLinecap="round"/>
+                <path d="M7 1v12M1 7h12" stroke="currentColor" strokeWidth="1" strokeLinecap="round" />
               </svg>
               No commitment required
             </div>
@@ -288,8 +288,8 @@ export default function HomeCTA() {
               }}
             >
               <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
-                <circle cx="7" cy="7" r="5" stroke="currentColor" strokeWidth="1"/>
-                <path d="M7 4v3l2 1" stroke="currentColor" strokeWidth="1" strokeLinecap="round"/>
+                <circle cx="7" cy="7" r="5" stroke="currentColor" strokeWidth="1" />
+                <path d="M7 4v3l2 1" stroke="currentColor" strokeWidth="1" strokeLinecap="round" />
               </svg>
               Usually reply within 24h
             </div>
@@ -319,7 +319,7 @@ export default function HomeCTA() {
             color: "rgba(255,255,255,0.15)",
           }}
         >
-          ///
+          SW
         </div>
       </motion.div>
     </section>

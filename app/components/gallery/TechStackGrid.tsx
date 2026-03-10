@@ -1,22 +1,22 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { techStack } from "./projectData";
+import { techStack } from "@/app/data/skills";
 
 const categoryColors: Record<string, string> = {
   Frontend: "rgba(120, 160, 255, 0.18)",
-  Backend:  "rgba(100, 220, 150, 0.16)",
-  Database: "rgba(255, 180, 80,  0.15)",
-  DevOps:   "rgba(255, 120, 100, 0.15)",
-  Tools:    "rgba(180, 130, 255, 0.14)",
+  Backend: "rgba(100, 220, 150, 0.16)",
+  Database: "rgba(255, 200, 100, 0.16)",
+  DevOps: "rgba(255, 120, 180, 0.15)",
+  Tools: "rgba(180, 130, 255, 0.14)",
 };
 
 const categoryDots: Record<string, string> = {
   Frontend: "rgba(120, 160, 255, 0.60)",
-  Backend:  "rgba(100, 220, 150, 0.60)",
-  Database: "rgba(255, 180, 80,  0.60)",
-  DevOps:   "rgba(255, 120, 100, 0.60)",
-  Tools:    "rgba(180, 130, 255, 0.60)",
+  Backend: "rgba(100, 220, 150, 0.60)",
+  Database: "rgba(255, 200, 100, 0.60)",
+  DevOps: "rgba(255, 120, 180, 0.60)",
+  Tools: "rgba(180, 130, 255, 0.60)",
 };
 
 interface TechPillProps {

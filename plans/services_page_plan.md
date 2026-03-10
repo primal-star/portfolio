@@ -265,7 +265,7 @@ Each card shows:
 - Headline: "READY TO BUILD SOMETHING GREAT?"
 - Subtext: "Tell me about your project. I'll respond within 24 hours with thoughts on how I can help."
 - Primary CTA: "START A CONVERSATION" → links to contact/booking
-- Secondary: "Or email me at hello@wylisse.com"
+- Secondary: "Or email me at santoscerenic@kondoverse.com"
 
 **Visual Treatment**:
 - Dramatic whitespace above

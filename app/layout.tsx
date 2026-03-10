@@ -16,8 +16,9 @@ const ubuntu = Ubuntu({
 });
 
 export const metadata: Metadata = {
-  title: "Wylisse Santos — Software Engineer",
-  description: "Software Engineer crafting elegant digital experiences.",
+  title: "Wylisse Cérénic Santos — Fullstack Developer",
+  description:
+    "Fullstack Developer specializing in Java, TypeScript, React, Next.js, and Spring Boot. Building clean, robust applications with a passion for 3D experiences.",
 };
 
 export default function RootLayout({

@@ -2,65 +2,68 @@
 
 import { useRef } from "react";
 import { motion, useInView } from "framer-motion";
-import CountUpNumber from "../motion/CountUpNumber";
+// import CountUpNumber from "../motion/CountUpNumber";
 import ParallaxLayer from "../motion/ParallaxLayer";
 import TextReveal from "../motion/TextReveal";
 
-const metrics = [
-  {
-    value: 40,
-    suffix: "%",
-    label: "Average latency reduction",
-    subtext: "across backend optimization engagements",
-  },
-  {
-    value: 200,
-    suffix: "k+",
-    label: "Monthly active users served",
-    subtext: "across platforms I've built or improved",
-  },
-  {
-    value: 3,
-    suffix: "×",
-    label: "Faster time-to-market",
-    subtext: "compared to client's previous development pace",
-  },
-  {
-    value: 0,
-    suffix: "",
-    label: "Critical bugs post-launch",
-    subtext: "across all production deployments in 2024",
-  },
-];
+// const metrics = [
+//   {
+//     value: 40,
+//     suffix: "%",
+//     label: "Average latency reduction",
+//     subtext: "across backend optimization engagements",
+//   },
+//   {
+//     value: 200,
+//     suffix: "k+",
+//     label: "Monthly active users served",
+//     subtext: "across platforms I've built or improved",
+//   },
+//   {
+//     value: 3,
+//     suffix: "×",
+//     label: "Faster time-to-market",
+//     subtext: "compared to client's previous development pace",
+//   },
+//   {
+//     value: 0,
+//     suffix: "",
+//     label: "Critical bugs post-launch",
+//     subtext: "across all production deployments in 2024",
+//   },
+// ];
 
 const caseStudies = [
   {
-    type: "Real-Estate Platform",
+    type: "Event Discovery Platform for Benin",
     challenge:
-      "Legacy monolith couldn't handle growing user load — pages took 8s to load.",
+      "Event information in Benin is highly fragmented across social networks and messaging platforms, making it difficult for citizens to discover reliable and detailed event listings.",
     solution:
-      "Rebuilt data layer with event-driven architecture, added Redis caching, optimized 40+ slow queries.",
-    result: "Load time dropped from 8s to 0.9s. Platform now handles 5× traffic.",
-    tags: ["Next.js", "Node.js", "Redis", "PostgreSQL"],
+      "Built a full-stack event aggregation platform that collects, verifies, and distributes event data. Implemented background processing with BullMQ and Redis, automated workflows with n8n and Make, and integrated WhatsApp messaging using Baileys to distribute event information.",
+    result:
+      "Created a centralized event hub where users can easily discover verified events while automated pipelines handle event ingestion, processing, and messaging workflows.",
+    tags: ["Next.js", "NestJS", "Redis", "Docker", "BullMQ", "Baileys", "n8n", "Make"],
   },
   {
-    type: "SaaS Dashboard",
+    type: "Warehouse Visualization System",
     challenge:
-      "Startup needed a full product in 8 weeks — zero engineering team, just a Figma file.",
+      "Warehouse operators had no intuitive way to locate packages across hundreds of shelves, causing slow retrieval and operational inefficiencies.",
     solution:
-      "Built the complete stack end-to-end: auth, billing (Stripe), dashboards, REST API.",
-    result: "Launched on schedule. Acquired 300 users in week one.",
-    tags: ["React", "Node.js", "Stripe", "Supabase"],
+      "Built a real-time 3D warehouse visualization displayed on a TV dashboard using Three.js. Integrated backend APIs to map packages to shelves and dynamically render their positions inside the warehouse.",
+    result:
+      "Operators could instantly visualize package locations, significantly reducing the time needed to identify and retrieve items.",
+    tags: ["React Native", "Expo", "Three.js", "React Three Fiber", "Spring Boot", "MongoDB"],
   },
   {
-    type: "Developer Platform",
+    type: "Accessible Carpooling Mobile App",
     challenge:
-      "API with no documentation, no tests, inconsistent behavior — onboarding took weeks.",
+      "Traditional carpooling apps often overlook accessibility needs and lack reliable mechanisms to verify that drivers and passengers actually follow planned journeys.",
     solution:
-      "Rewrote API layer with typed contracts, generated docs, added comprehensive test coverage.",
-    result: "Developer onboarding reduced from 3 weeks to 2 days.",
-    tags: ["TypeScript", "GraphQL", "Jest", "Swagger"],
-  },
+      "Developed a cross-platform mobile application with map-based journey discovery and real-time location tracking using WebSockets. The system periodically verifies user locations to ensure trip compliance.",
+    result:
+      "Users can easily find rides for specific dates and visualize routes on maps while the system maintains journey reliability through continuous location verification.",
+    tags: ["React Native", "Expo", "Google Maps", "WebSockets", "Docker"],
+  }
 ];
 
 function CaseStudyCard({ study, index }: { study: (typeof caseStudies)[0]; index: number }) {
@@ -231,7 +234,7 @@ export default function ResultsSection() {
       }}
     >
       {/* Header */}
-      <motion.span
+      {/* <motion.span
         initial={{ opacity: 0 }}
         whileInView={{ opacity: 1 }}
         viewport={{ once: true }}
@@ -253,10 +256,10 @@ export default function ResultsSection() {
         }}
         delay={0.05}
         stagger={0.05}
-      />
+      /> */}
 
       {/* Metrics — large count-up numbers */}
-      <div className="results-metrics">
+      {/* <div className="results-metrics">
         {metrics.map((metric, i) => (
           <motion.div
             key={metric.label}
@@ -320,7 +323,7 @@ export default function ResultsSection() {
             </p>
           </motion.div>
         ))}
-      </div>
+      </div> */}
 
       {/* Case Studies */}
       <div style={{ marginTop: "clamp(60px, 8vw, 100px)" }}>
